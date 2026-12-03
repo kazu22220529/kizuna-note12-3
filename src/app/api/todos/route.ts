@@ -12,6 +12,7 @@ export async function GET() {
 
   try {
     const todos = await prisma.todo.findMany({
+      where: { userId: user.id },
       orderBy: { createdAt: "desc" },
     });
 
@@ -54,6 +55,7 @@ export async function POST(request: Request) {
       data: {
         title: parsedBody.data.title,
         isDone: false,
+        userId: user.id,
       },
     });
 

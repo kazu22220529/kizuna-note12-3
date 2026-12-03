@@ -62,7 +62,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
   try {
     const todo = await prisma.todo.update({
-      where: { id: parsedId.data },
+      where: { id: parsedId.data, userId: user.id },
       data,
     });
 
@@ -99,7 +99,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
 
   try {
     const todo = await prisma.todo.delete({
-      where: { id: parsedId.data },
+      where: { id: parsedId.data, userId: user.id },
       select: { id: true },
     });
 

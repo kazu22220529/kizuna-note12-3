@@ -10,10 +10,12 @@ datasource db {
 
 model Todo {
   id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @db.Uuid @map("user_id")
   title     String    @db.Text
   isDone    Boolean?  @default(false) @map("is_done")
   createdAt DateTime? @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime? @default(now()) @map("updated_at") @db.Timestamptz(6)
 
+  @@index([userId])
   @@map("todos")
 }
